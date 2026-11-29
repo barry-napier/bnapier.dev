@@ -73,6 +73,7 @@ const projects: Project[] = [
     description:
       'This personal website. Built with Astro, Tailwind CSS, and the Geist design system.',
     tech: ['Astro', 'Tailwind', 'TypeScript'],
+    link: 'https://bnapier.dev',
     github: 'https://github.com/barry-napier/bnapier.dev',
   },
   {
@@ -94,37 +95,64 @@ const projects: Project[] = [
   <div class="projects-grid">
     {
       projects.map((project) => (
-        <a
-          href={project.github || project.link || '#'}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="project-card"
-        >
-          <div class="project-header">
-            <h3 class="project-name">{project.name}</h3>
-            <svg
-              class="arrow-icon"
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M7 7h10v10" />
-              <path d="M7 17 17 7" />
-            </svg>
-          </div>
+        <div class="project-card">
+          <h3 class="project-name">{project.name}</h3>
           <p class="project-description">{project.description}</p>
           <div class="project-tech">
             {project.tech.map((t) => (
               <span class="tech-tag">{t}</span>
             ))}
           </div>
-        </a>
+          <div class="project-links">
+            {project.link && (
+              <a href={project.link} target="_blank" rel="noopener noreferrer" class="project-link">
+                Website
+                <svg
+                  class="arrow-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 7h10v10" />
+                  <path d="M7 17 17 7" />
+                </svg>
+              </a>
+            )}
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                GitHub
+                <svg
+                  class="arrow-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 7h10v10" />
+                  <path d="M7 17 17 7" />
+                </svg>
+              </a>
+            )}
+          </div>
+        </div>
       ))
     }
   </div>
@@ -163,27 +191,15 @@ const projects: Project[] = [
   }
 
   .project-card {
-    display: block;
     padding: 1.5rem;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background-color: var(--card);
-    text-decoration: none;
-    transition:
-      border-color 200ms ease,
-      background-color 200ms ease;
+    transition: border-color 200ms ease;
   }
 
   .project-card:hover {
     border-color: var(--muted-foreground);
-    text-decoration: none;
-  }
-
-  .project-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
   }
 
   .project-name {
@@ -191,21 +207,6 @@ const projects: Project[] = [
     font-weight: 500;
     color: var(--foreground);
     margin: 0;
-  }
-
-  .arrow-icon {
-    flex-shrink: 0;
-    color: var(--muted-foreground);
-    opacity: 0;
-    transform: translate(2px, -2px);
-    transition:
-      opacity 200ms ease,
-      transform 200ms ease;
-  }
-
-  .project-card:hover .arrow-icon {
-    opacity: 1;
-    transform: translate(0, 0);
   }
 
   .project-description {
@@ -229,5 +230,31 @@ const projects: Project[] = [
     color: var(--muted-foreground);
     border: 1px solid var(--border);
     border-radius: 9999px;
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--foreground);
+    text-decoration: none;
+  }
+
+  .project-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .project-link .arrow-icon {
+    color: var(--muted-foreground);
   }
 </style>
